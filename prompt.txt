@@ -1,0 +1,908 @@
+# Project: Engineering Materials Billing & Inventory Management System
+
+Act as a senior full-stack software engineer, UI/UX designer, and system architect. Build a complete, production-quality **Engineering Materials Billing and Inventory Management System** for a business dealing with engineering and construction materials such as MS pipes, GI pipes, steel sheets, roofing sheets, rods, angles, channels, beams, flats, plates, and other metal products.
+
+Use **JSW Sheets billing and invoice workflows as a reference** for the billing experience, material descriptions, product specifications, quantity calculations, and professional invoice structure. Do not copy its branding or proprietary design.
+
+The application must be a practical, easy-to-use billing solution for a small or medium-sized engineering materials dealership.
+
+## 1. Technology Stack
+
+Frontend:
+- React.js with Vite.
+- JavaScript (ES6+), not TypeScript.
+- React Router DOM for navigation.
+- Custom CSS for styling.
+- Lucide React for icons.
+- Recharts for dashboard analytics.
+- React Hook Form for form handling (optional).
+- Axios for API requests.
+
+Backend:
+- Node.js.
+- Express.js.
+- MongoDB with Mongoose.
+- REST API architecture.
+- JWT authentication.
+- bcrypt for password hashing.
+
+Additional libraries:
+- jsPDF or @react-pdf/renderer for PDF invoice generation.
+- XLSX for Excel export.
+- date-fns for date formatting.
+
+Build a fully functional application, not just static UI screens.
+
+## 2. Design System & UI/UX
+
+Create a modern, professional business management dashboard.
+
+Design inspiration:
+- Modern ERP and accounting software.
+- JSW Sheets-style professional material billing.
+- Clean industrial/business-oriented visual language.
+
+Visual requirements:
+- Minimal, professional interface.
+- White/light-grey backgrounds.
+- Dark navy or charcoal text.
+- Steel-blue primary accent.
+- Subtle borders and shadows.
+- Consistent spacing and typography.
+- Rounded cards with moderate corner radius.
+- Clear tables with alternating row backgrounds.
+- Professional icons.
+- Avoid excessive gradients, animations, and decorative elements.
+
+Layout:
+- Fixed left sidebar.
+- Top navigation bar.
+- Main content area.
+- Responsive design for desktop, tablet, and mobile.
+
+Sidebar navigation:
+1. Dashboard
+2. New Billing
+3. Sales / Invoices
+4. Products / Materials
+5. Inventory / Stock
+6. Customers
+7. Suppliers
+8. Purchase Management
+9. Payments
+10. Reports
+11. Settings
+
+Include:
+- Global search.
+- Notification area.
+- Current user profile.
+- Breadcrumb navigation.
+- Quick action buttons.
+
+## 3. Dashboard
+
+Create a dashboard displaying real-time business information.
+
+Summary cards:
+- Today's Sales.
+- Total Sales This Month.
+- Total Outstanding Amount.
+- Total Received Payments.
+- Total Products.
+- Low Stock Materials.
+
+Dashboard visualizations:
+- Daily / monthly sales chart.
+- Sales by material category.
+- Payment status distribution.
+- Top-selling materials.
+
+Recent activities:
+- Recently generated invoices.
+- Recent customer payments.
+- Recent stock updates.
+- Low-stock alerts.
+
+Quick actions:
+- Create New Invoice.
+- Add New Material.
+- Add Customer.
+- Record Payment.
+
+All dashboard data must come from the backend.
+
+## 4. Product / Material Management
+
+Build a complete material catalogue.
+
+Support the following categories:
+
+- MS Pipes.
+- GI Pipes.
+- Square Pipes.
+- Rectangular Pipes.
+- Steel Sheets.
+- JSW Sheets.
+- Roofing Sheets.
+- MS Rods.
+- TMT Rods.
+- Steel Plates.
+- Angles.
+- Channels.
+- Beams.
+- Flats.
+- Custom Materials.
+
+Each product should contain:
+
+- Product ID / SKU.
+- Product Name.
+- Material Category.
+- Brand / Manufacturer.
+- Grade.
+- Thickness.
+- Width.
+- Length.
+- Diameter (where applicable).
+- Pipe Shape (Round / Square / Rectangular).
+- Weight per unit.
+- Unit of Measurement.
+- HSN Code.
+- GST Rate.
+- Purchase Price.
+- Selling Price.
+- Available Stock.
+- Minimum Stock Level.
+- Description.
+
+Support different measurement units:
+
+- Pieces (Nos).
+- Kilograms (Kg).
+- Metric Tons (MT).
+- Metres (M).
+- Feet (Ft).
+- Square Feet (Sq.Ft).
+- Square Metres (Sq.M).
+- Bundles.
+
+Allow users to:
+- Add materials.
+- Edit materials.
+- Delete materials with appropriate validation.
+- Search by name, SKU, category, brand, and specifications.
+- Filter by material category.
+- View stock availability.
+- Import products through Excel.
+- Export product catalogue.
+
+Important: Product specifications such as thickness, width, length, diameter, and grade must be configurable depending on the material category.
+
+## 5. New Billing / Invoice Creation
+
+This is the most important module.
+
+Create a professional invoice creation interface.
+
+### A. Invoice Details
+
+Automatically generate a unique invoice number.
+
+Fields:
+- Invoice Number.
+- Invoice Date.
+- Due Date.
+- Customer Name.
+- Customer GSTIN.
+- Customer Address.
+- Customer Phone Number.
+- Customer State.
+- Place of Supply.
+- Payment Terms.
+- Purchase Order Number (optional).
+- Vehicle Number (optional).
+- Delivery Address.
+
+Allow selecting an existing customer or creating a new customer directly from the billing screen.
+
+### B. Add Materials to Invoice
+
+Provide a searchable product selector.
+
+When a product is selected, automatically populate:
+- Product Name.
+- Category.
+- Brand.
+- Grade.
+- Thickness.
+- Dimensions.
+- HSN Code.
+- GST Rate.
+- Unit.
+- Selling Price.
+
+Allow users to add multiple material rows.
+
+Each billing row should contain:
+
+| Field | Description |
+|---|---|
+| S.No | Serial number |
+| Material | Material name |
+| Specification | Grade, thickness, dimensions |
+| HSN | HSN code |
+| Quantity | Number of units |
+| Unit | Kg / Nos / MT / M / Ft etc. |
+| Rate | Price per unit |
+| Discount | Discount percentage or amount |
+| Taxable Value | Quantity × Rate - Discount |
+| GST | Applicable GST |
+| Amount | Final line amount |
+
+Allow:
+- Add row.
+- Remove row.
+- Duplicate row.
+- Edit quantity.
+- Edit rate.
+- Apply item-level discount.
+- Apply invoice-level discount.
+- Add custom descriptions.
+- Add additional charges.
+
+### C. Weight-Based Billing
+
+Support weight-based calculations for engineering materials.
+
+For example:
+- 1 pipe = configurable weight in kg.
+- 1 sheet = configurable weight in kg.
+- 1 rod = configurable weight in kg.
+
+Allow billing based on:
+1. Number of pieces.
+2. Total weight.
+3. Length.
+4. Area.
+5. Direct quantity and rate.
+
+Where applicable, calculate total weight automatically:
+
+Total Weight = Number of Pieces × Weight Per Piece
+
+Allow manual override of actual weight when required.
+
+Support configurable material-specific formulas. Never assume that all materials have the same weight calculation.
+
+### D. Tax Calculation
+
+Implement Indian GST billing.
+
+Support:
+- CGST.
+- SGST.
+- IGST.
+- GST-exempt products.
+
+Rules:
+- Same-state transactions: CGST + SGST.
+- Interstate transactions: IGST.
+- Determine tax based on supplier state and place of supply.
+- Allow configurable GST rates (0%, 5%, 12%, 18%, 28%).
+- Calculate item-wise GST.
+- Calculate invoice-level GST summary.
+- Support taxable and non-taxable line items.
+
+Ensure calculations are accurate and use decimal-safe rounding.
+
+### E. Invoice Summary
+
+Display:
+- Subtotal.
+- Total Discount.
+- Additional Charges.
+- Taxable Amount.
+- CGST.
+- SGST.
+- IGST.
+- Round Off.
+- Grand Total.
+- Amount Received.
+- Balance Due.
+
+Display the total amount in words.
+
+Provide payment options:
+- Cash.
+- UPI.
+- Bank Transfer.
+- Cheque.
+- Credit.
+- Other.
+
+Allow:
+- Full payment.
+- Partial payment.
+- Credit billing.
+- Multiple payment entries.
+
+### F. Invoice Actions
+
+Buttons:
+- Save as Draft.
+- Save Invoice.
+- Preview Invoice.
+- Download PDF.
+- Print Invoice.
+- Share Invoice.
+- Cancel Invoice.
+
+After saving an invoice:
+- Automatically update stock.
+- Create the corresponding sales record.
+- Update customer outstanding balance.
+- Record payment if received.
+- Maintain invoice history.
+
+Prevent duplicate stock deduction if an invoice is edited or saved repeatedly.
+
+## 6. Professional Invoice PDF
+
+Generate a professional A4-size invoice inspired by industrial material suppliers and JSW Sheets billing formats.
+
+Invoice layout:
+
+HEADER:
+- Company logo.
+- Company name.
+- Address.
+- Phone number.
+- Email.
+- GSTIN.
+- State and state code.
+
+INVOICE INFORMATION:
+- Tax Invoice heading.
+- Invoice number.
+- Invoice date.
+- Due date.
+- Customer details.
+- Customer GSTIN.
+- Billing address.
+- Shipping address.
+- Place of supply.
+
+MATERIAL TABLE:
+- S.No.
+- Material description.
+- Specifications.
+- HSN.
+- Quantity.
+- Unit.
+- Rate.
+- Discount.
+- Taxable amount.
+- GST percentage.
+- Tax amount.
+- Total amount.
+
+SUMMARY:
+- Subtotal.
+- Discount.
+- Taxable value.
+- CGST.
+- SGST.
+- IGST.
+- Additional charges.
+- Round off.
+- Grand total.
+- Amount in words.
+
+FOOTER:
+- Bank details.
+- Payment instructions.
+- Terms and conditions.
+- Declaration.
+- Authorized signature.
+- Company seal placeholder.
+
+Requirements:
+- Professional print-ready design.
+- Correct A4 formatting.
+- Repeat table headers across multiple pages.
+- Handle long product descriptions.
+- Proper currency formatting in INR.
+- Display company logo.
+- Ensure PDF and print layouts match.
+- Support both tax invoices and quotations.
+
+## 7. Sales / Invoice Management
+
+Create an invoice listing page.
+
+Columns:
+- Invoice Number.
+- Invoice Date.
+- Customer.
+- Total Amount.
+- Paid Amount.
+- Balance.
+- Payment Status.
+- Invoice Status.
+- Actions.
+
+Filters:
+- Date range.
+- Customer.
+- Invoice status.
+- Payment status.
+- Amount range.
+
+Invoice statuses:
+- Draft.
+- Confirmed.
+- Partially Paid.
+- Paid.
+- Overdue.
+- Cancelled.
+
+Actions:
+- View Invoice.
+- Edit Draft.
+- Download PDF.
+- Print.
+- Record Payment.
+- Duplicate Invoice.
+- Cancel Invoice.
+
+Include pagination and global search.
+
+Maintain an audit trail for edits and cancellations.
+
+## 8. Customer Management
+
+Customer details:
+- Customer ID.
+- Customer Name.
+- Business Name.
+- Phone Number.
+- Email.
+- GSTIN.
+- Billing Address.
+- Shipping Address.
+- State.
+- State Code.
+- Credit Limit.
+- Opening Balance.
+
+Features:
+- Add/Edit/Delete customer.
+- Search customers.
+- View purchase history.
+- View all invoices.
+- View outstanding balances.
+- View payment history.
+- Customer-wise sales reports.
+
+## 9. Inventory Management
+
+Maintain real-time stock.
+
+Features:
+- Stock In.
+- Stock Out.
+- Sales deduction.
+- Purchase addition.
+- Manual stock adjustment.
+- Stock transfer (optional).
+- Damaged stock tracking.
+- Low-stock alerts.
+- Stock valuation.
+
+Stock transaction history should include:
+- Transaction ID.
+- Material.
+- Transaction Type.
+- Quantity.
+- Unit.
+- Reference Invoice / Purchase.
+- Date.
+- Remarks.
+
+Important:
+- Do not allow negative stock by default.
+- Allow an administrator to configure negative stock permission.
+- Every stock modification must create a stock movement record.
+- Maintain stock consistency when invoices or purchases are edited or cancelled.
+
+## 10. Purchase Management
+
+Create purchase entry functionality.
+
+Fields:
+- Purchase Number.
+- Supplier.
+- Supplier Invoice Number.
+- Purchase Date.
+- Material.
+- Quantity.
+- Unit.
+- Rate.
+- GST.
+- Total Amount.
+- Payment Status.
+
+Features:
+- Add supplier.
+- Create purchase entry.
+- Add multiple products.
+- Update inventory automatically.
+- Track supplier payments.
+- View purchase history.
+- Generate purchase reports.
+
+## 11. Supplier Management
+
+Supplier information:
+- Supplier Name.
+- Contact Person.
+- Phone.
+- Email.
+- GSTIN.
+- Address.
+- State.
+- Opening Balance.
+- Outstanding Payables.
+
+Include supplier purchase history and payment history.
+
+## 12. Payment Management
+
+Create a dedicated payment tracking module.
+
+Support:
+- Customer receipts.
+- Supplier payments.
+- Partial payments.
+- Advance payments.
+- Credit adjustments.
+- Payment refunds.
+
+Payment fields:
+- Payment ID.
+- Date.
+- Customer / Supplier.
+- Invoice Reference.
+- Amount.
+- Payment Method.
+- Transaction Reference.
+- Notes.
+
+Provide:
+- Payment history.
+- Outstanding receivables.
+- Outstanding payables.
+- Customer-wise ledger.
+- Supplier-wise ledger.
+
+## 13. Reports & Analytics
+
+Build a reports module with date filters.
+
+Reports:
+1. Daily Sales Report.
+2. Monthly Sales Report.
+3. Annual Sales Report.
+4. Customer-wise Sales.
+5. Product-wise Sales.
+6. Category-wise Sales.
+7. GST Summary.
+8. CGST / SGST / IGST Report.
+9. Purchase Report.
+10. Inventory Report.
+11. Stock Movement Report.
+12. Payment Collection Report.
+13. Outstanding Receivables.
+14. Supplier Payables.
+15. Profit / Margin Report.
+
+Export reports as:
+- PDF.
+- Excel.
+- CSV.
+
+Include charts and summary cards where useful.
+
+## 14. Quotations
+
+Provide a separate quotation module.
+
+Features:
+- Create quotation.
+- Add multiple materials.
+- Add specifications.
+- Apply discounts.
+- Calculate GST.
+- Generate quotation PDF.
+- Share quotation.
+- Convert quotation into invoice.
+
+Quotation statuses:
+- Draft.
+- Sent.
+- Accepted.
+- Rejected.
+- Expired.
+- Converted.
+
+Converting a quotation must not deduct inventory until an actual invoice is confirmed.
+
+## 15. Settings & Company Configuration
+
+Company profile:
+- Company Name.
+- Logo.
+- Address.
+- Phone.
+- Email.
+- GSTIN.
+- State.
+- State Code.
+- Bank Account Details.
+
+Billing configuration:
+- Invoice numbering format.
+- Financial year.
+- Default GST settings.
+- Default payment terms.
+- Default units.
+- Round-off settings.
+- Tax invoice footer.
+- Terms and conditions.
+
+User management:
+- Admin.
+- Billing Staff.
+- Inventory Staff.
+- Viewer.
+
+Role-based permissions must control access to modules and actions.
+
+## 16. Database Design
+
+Design proper MongoDB schemas for:
+
+1. User
+2. Company
+3. Customer
+4. Supplier
+5. Product
+6. Category
+7. Invoice
+8. InvoiceItem
+9. Payment
+10. Purchase
+11. PurchaseItem
+12. Stock
+13. StockMovement
+14. Quotation
+15. AuditLog
+
+Use:
+- Proper ObjectId references.
+- Timestamps.
+- Validation.
+- Indexes for frequently searched fields.
+- Consistent schema naming.
+- Reusable models.
+
+Use MongoDB transactions for critical operations involving invoices, payments, and stock wherever the deployment supports replica sets.
+
+Maintain historical product descriptions, rates, HSN codes, and tax rates inside invoice line items so old invoices do not change when product master data is updated.
+
+## 17. Backend API Architecture
+
+Organize Express routes into modules:
+
+/api/auth
+/api/dashboard
+/api/products
+/api/categories
+/api/customers
+/api/suppliers
+/api/invoices
+/api/payments
+/api/purchases
+/api/inventory
+/api/quotations
+/api/reports
+/api/settings
+/api/users
+
+Implement:
+- JWT authentication.
+- Role-based authorization.
+- Request validation.
+- Centralized error handling.
+- Secure password storage.
+- Pagination.
+- Filtering.
+- Search.
+- Consistent API response formats.
+
+## 18. Important Business Logic
+
+Pay special attention to:
+
+1. Accurate GST calculations.
+2. Correct invoice totals and rounding.
+3. Material-specific quantity and weight calculations.
+4. Multiple units of measurement.
+5. Stock deduction and restoration.
+6. Partial payments and outstanding balances.
+7. Invoice editing without duplicate stock movements.
+8. Invoice cancellation with stock restoration and appropriate payment adjustments.
+9. Customer and supplier ledgers.
+10. Financial-year-based invoice numbering.
+11. Historical invoice data preservation.
+12. Proper authorization for sensitive actions.
+
+Use server-side calculations as the source of truth. Never trust invoice totals sent directly from the frontend.
+
+## 19. Error Handling & Validation
+
+Implement validations for:
+- Required customer details.
+- Invalid GSTIN format.
+- Invalid phone numbers.
+- Negative quantity.
+- Invalid selling rates.
+- Missing product specifications.
+- Insufficient stock.
+- Invalid payment amount.
+- Duplicate invoice numbers.
+- Invalid GST rates.
+
+Display user-friendly toast notifications and inline validation messages.
+
+Add loading states, empty states, error states, and confirmation dialogs.
+
+## 20. Security & Reliability
+
+- Hash passwords using bcrypt.
+- Secure protected routes.
+- Validate all backend inputs.
+- Prevent unauthorized access.
+- Use environment variables.
+- Configure CORS.
+- Avoid exposing sensitive information.
+- Add audit logging.
+- Use database transactions for financial and inventory operations.
+- Prevent accidental duplicate submissions.
+- Add database backup and restore guidance.
+
+## 21. Project Folder Structure
+
+Use a clean, modular structure:
+
+engineering-billing/
+  client/
+    src/
+      assets/
+      components/
+      layouts/
+      pages/
+      features/
+        dashboard/
+        billing/
+        invoices/
+        products/
+        inventory/
+        customers/
+        suppliers/
+        purchases/
+        payments/
+        quotations/
+        reports/
+        settings/
+      hooks/
+      services/
+      context/
+      utils/
+      styles/
+      App.jsx
+      main.jsx
+
+  server/
+    config/
+    controllers/
+    middleware/
+    models/
+    routes/
+    services/
+    utils/
+    validators/
+    app.js
+    server.js
+
+  README.md
+  .env.example
+
+## 22. Implementation Strategy
+
+Build the application in the following phases:
+
+Phase 1: Project setup
+- Create React + Vite frontend.
+- Create Express backend.
+- Connect MongoDB.
+- Implement authentication.
+- Establish reusable UI components.
+
+Phase 2: Core management
+- Dashboard.
+- Product catalogue.
+- Customer management.
+- Supplier management.
+
+Phase 3: Billing engine
+- Invoice creation.
+- Dynamic material rows.
+- Quantity and weight calculations.
+- GST calculations.
+- Invoice preview.
+- PDF generation.
+- Printing.
+
+Phase 4: Business operations
+- Inventory management.
+- Purchase management.
+- Payment management.
+- Customer and supplier ledgers.
+
+Phase 5: Advanced features
+- Quotations.
+- Reports and analytics.
+- Excel exports.
+- User roles.
+- Audit logs.
+
+Phase 6: Testing and deployment
+- Test all billing calculations.
+- Test stock consistency.
+- Test invoice editing and cancellation.
+- Test partial payments.
+- Test PDF generation.
+- Fix UI responsiveness.
+- Prepare production build.
+- Provide deployment instructions.
+
+## 23. Final Development Instructions
+
+Follow these instructions throughout development:
+
+1. First inspect the existing repository before modifying files.
+2. If the repository is empty, initialize the complete project.
+3. Build the actual working application, not just a design prototype.
+4. Do not create placeholder buttons or non-functional navigation.
+5. Implement frontend and backend integration.
+6. Use reusable components and maintainable code.
+7. Keep the interface consistent across all modules.
+8. Use realistic sample engineering materials for development.
+9. Include seed data for customers, products, and invoices.
+10. Ensure all forms, tables, filters, and actions work.
+11. Implement calculations in reusable backend services and test them.
+12. Do not hardcode dashboard statistics.
+13. Do not store critical financial records only in frontend state.
+14. Include a comprehensive README with installation, configuration, database setup, and execution instructions.
+15. Provide an .env.example file.
+16. Make the application usable by a non-technical shop owner or billing operator.
+
+**Expected Final Deliverable:**
+
+A complete, responsive, end-to-end Engineering Materials Billing and Inventory Management System built using React.js, Node.js, Express.js, and MongoDB.
+
+The primary focus must be a fast, simple, accurate, and professional billing workflow for steel sheets, pipes, rods, and other engineering materials, with GST-compliant invoice generation, PDF printing, stock management, customer tracking, and business reports.
+
+Prioritize making the billing process intuitive: a billing operator should be able to select a customer, add materials, enter quantities, calculate taxes, and generate a professional invoice within a few minutes.

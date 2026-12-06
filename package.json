@@ -1,0 +1,21 @@
+{
+  "name": "engineering-materials-billing",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm --prefix server run dev\" \"npm --prefix client run dev -- --host 0.0.0.0\"",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server run start",
+    "test": "echo \"No test suite configured yet\" && exit 0"
+  },
+  "keywords": [
+    "billing",
+    "erp",
+    "inventory",
+    "construction-materials"
+  ],
+  "author": "",
+  "license": "ISC",
+  "description": "Engineering materials billing and inventory management system"
+}
+
